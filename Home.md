@@ -1,2 +1,1 @@
-Welcome to the callme wiki!
-[API](/API)
+[API](https://github.com/makersmelx/callme/wiki/API)

@@ -1,21 +1,120 @@
-## /users/:username
+# API reference
 
-- Description
+## 1. Models
+
+## Name
+
+```typescript
+{
+  ssml: string // the ssml content of the name
+  language: string // language of the ssml audio
+  ssmlGender: string // gender of voice of the ssml audio
+  audio: string // url to the ssml audio file
+  text: string // how the name will be displayed
+  type: string // firstName | lastName | suffix | midName
+}
+```
+## 2. URLS
+### GET		<u>/users/:username</u>
+- #### GET
+  - ##### Description
+    
+  
   return the profile of the user
-
-- Parameter
+  
+  - ##### Parameter
+    
   -  username: string
+    
+  - ##### Response
+    - Status 200
+    ```typescript
+    {
+      username: string, // username
+      password: string, // encrypted by SHA256
+      options: Object, // options
+      names: Name[], // Name array
+    }
+    ```
+    - Status 404
+    ```
+    "Data Not found"
+    ```
 
-- Response
-  - Status 200
-  ```json
-  {
-    password:string,
-    options
+### POST/PUT		<u>/users/</u>
 
-  }
-  ```
+- #### Post
 
+  - ##### Description
 
+    update the profile of the user
 
+  - ##### Parameter
 
+    - body
+
+    ```typescript
+    {
+      username: string, // username
+      password: string, // encrypted by SHA256
+      options: Object, // options
+      names: Name[], // Name array
+    }
+    ```
+
+  - ##### Response
+
+    - Status 200
+
+    ```typescript
+    "OK"
+    ```
+    
+    - Status 403
+    
+    ```
+  "Unauthorized"
+    ```
+    - Status 404
+    ```
+    "Data Not found"
+    ```
+
+- #### PUT
+
+  - ##### Description
+
+    update the profile of the user
+
+  - ##### Parameter
+
+    - body: 
+
+      ```typescript
+      {
+        username: string, // username
+        password: string, // encrypted by SHA256
+        options: Object, // options
+        names: Name[], // Name array
+      }
+      ```
+
+      
+
+  - ##### Response
+
+    - Status 200
+
+    ```typescript
+    "OK"
+    ```
+
+    - Status 403
+
+    ```
+    "Unauthorized"
+    ```
+    - Status 404
+    ```
+    "Data Not found"
+    ```

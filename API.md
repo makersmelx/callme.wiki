@@ -71,11 +71,13 @@
     ```
     
     - Status 403
-    
+
     ```
-  "Unauthorized"
+    "Unauthorized"
     ```
+
     - Status 404
+
     ```
     "Data Not found"
     ```

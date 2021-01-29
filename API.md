@@ -11,7 +11,6 @@
   ssmlGender: string // gender of voice of the ssml audio
   audio: string // url to the ssml audio file
   text: string // how the name will be displayed
-  type: string // firstName | lastName | suffix | midName
 }
 ```
 ## 2. URLS
@@ -31,7 +30,6 @@
     ```typescript
     {
       username: string, // username
-      password: string, // encrypted by SHA256
       options: Object, // options
       names: Name[], // Name array
     }
@@ -58,7 +56,12 @@
       username: string, // username
       password: string, // encrypted by SHA256
       options: Object, // options
-      names: Name[], // Name array
+      names: {
+        firstName: Name,
+        lastName: Name,
+        midName: Name,
+        suffix: Name,
+      }
     }
     ```
 
@@ -97,7 +100,12 @@
         username: string, // username
         password: string, // encrypted by SHA256
         options: Object, // options
-        names: Name[], // Name array
+        names: {
+          firstName: Name,
+          lastName: Name,
+          midName: Name,
+          suffix: Name,
+        }
       }
       ```
 
